@@ -30,7 +30,7 @@
    "write": 1
   }
  ],
- "description": "İş Net web servis adresleri, ortam başına (bütün şirketler için). Şirket ayarları İş Net Şirket Ayarları'ndadır.",
+ "description": "İş Net web servis adresleri, ortam başına (bütün şirketler için): İş Net'in bildirdiği tam adresler girilir. Şirket bağlantısı İş Net Şirket Ayarları'ndadır.",
  "field_order": [
   "test_section",
   "test_invoice_url",
@@ -50,15 +50,13 @@
    "fieldtype": "Data",
    "options": "URL",
    "label": "Fatura Servisi (InvoiceService)",
-   "default": "https://einvoiceservicetest.isnet.net.tr/InvoiceService/ServiceContract/InvoiceService.svc",
-   "description": "e-Fatura, e-Arşiv ve e-İrsaliye işlemlerinin hepsi bu serviste."
+   "description": "İş Net'in bildirdiği tam servis adresi (…/InvoiceService.svc). e-Fatura, e-Arşiv ve e-İrsaliye işlemlerinin hepsi bu serviste."
   },
   {
    "fieldname": "test_addressbook_url",
    "fieldtype": "Data",
    "options": "URL",
-   "label": "Adres Defteri Servisi (AddressBookService)",
-   "default": "https://einvoiceservicetest.isnet.net.tr/AddressBookService/ServiceContract/AddressBookService.svc"
+   "label": "Adres Defteri Servisi (AddressBookService)"
   },
   {
    "fieldname": "production_section",
@@ -70,7 +68,7 @@
    "fieldtype": "Data",
    "options": "URL",
    "label": "Fatura Servisi (InvoiceService)",
-   "description": "İş Net canlı adresleri, sunucunun IP adresi ve test ortamında başarıyla tamamlanmış bir belge iletildikten sonra bildirir."
+   "description": "İş Net canlı adreslerini, sunucunun IP adresi ve test ortamında başarıyla tamamlanmış bir belge iletildikten sonra bildirir."
   },
   {
    "fieldname": "production_addressbook_url",
