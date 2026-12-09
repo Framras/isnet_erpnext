@@ -152,3 +152,22 @@ class TestReceiving(IntegrationTestCase):
 			result = receiving.fetch_since("Test Company", datetime(2026, 12, 1))
 		self.assertEqual((result.listed, result.added, result.failed), (3, 2, 0))
 		self.assertEqual([c.args[1]["ETTN"] for c in try_store.call_args_list], ["a", "c"])
+
+
+class TestSettings(IntegrationTestCase):
+	def test_address_defaults_are_full_https_addresses(self):
+		"""A default is only the field's first content: a full https address, without a trailing /."""
+		import frappe
+
+		for df in frappe.get_meta("IsNet Settings").fields:
+			if df.options == "URL" and df.default:
+				with self.subTest(field=df.fieldname):
+					self.assertTrue(df.default.startswith("https://") and not df.default.endswith("/"))
+
+	def test_missing_address_is_reported(self):
+		import frappe
+
+		from isnet_erpnext.isnet_erpnext.doctype.isnet_settings.isnet_settings import service_url
+
+		with patch("frappe.db.get_single_value", return_value=None), self.assertRaises(frappe.ValidationError):
+			service_url("Canlı", "invoice")
