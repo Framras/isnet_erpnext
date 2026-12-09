@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 21:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "IsNet ERPNext",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "name": "IsNet Settings",
+ "issingle": 1,
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 0,
+   "role": "System Manager",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "description": "İş Net web servis adresleri, ortam başına (bütün şirketler için). Şirket ayarları İş Net Şirket Ayarları'ndadır.",
+ "field_order": [
+  "test_section",
+  "test_invoice_url",
+  "test_addressbook_url",
+  "production_section",
+  "production_invoice_url",
+  "production_addressbook_url"
+ ],
+ "fields": [
+  {
+   "fieldname": "test_section",
+   "fieldtype": "Section Break",
+   "label": "Test"
+  },
+  {
+   "fieldname": "test_invoice_url",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "Fatura Servisi (InvoiceService)",
+   "default": "https://einvoiceservicetest.isnet.net.tr/InvoiceService/ServiceContract/InvoiceService.svc",
+   "description": "e-Fatura, e-Arşiv ve e-İrsaliye işlemlerinin hepsi bu serviste."
+  },
+  {
+   "fieldname": "test_addressbook_url",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "Adres Defteri Servisi (AddressBookService)",
+   "default": "https://einvoiceservicetest.isnet.net.tr/AddressBookService/ServiceContract/AddressBookService.svc"
+  },
+  {
+   "fieldname": "production_section",
+   "fieldtype": "Section Break",
+   "label": "Canlı"
+  },
+  {
+   "fieldname": "production_invoice_url",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "Fatura Servisi (InvoiceService)",
+   "description": "İş Net canlı adresleri, sunucunun IP adresi ve test ortamında başarıyla tamamlanmış bir belge iletildikten sonra bildirir."
+  },
+  {
+   "fieldname": "production_addressbook_url",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "Adres Defteri Servisi (AddressBookService)"
+  }
+ ]
+}

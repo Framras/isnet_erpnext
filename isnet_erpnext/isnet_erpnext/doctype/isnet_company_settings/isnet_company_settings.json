@@ -1,0 +1,94 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 21:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "IsNet ERPNext",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "name": "IsNet Company Settings",
+ "autoname": "field:company",
+ "naming_rule": "By fieldname",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "description": "İş Net bağlantısı (şirket bazında). Şirketin Entegratörü TR GIB eBelge Company Settings'te seçilir; servis adresleri İş Net Ayarları'ndadır. İş Net kimliği IP adresi ve şirketin VKN'si ile doğrular: kullanıcı adı ve şifre yoktur.",
+ "field_order": [
+  "company",
+  "enabled",
+  "column_break_main",
+  "environment",
+  "vendor_number",
+  "receiving_section",
+  "fetched_until"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "label": "Şirket",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Etkin",
+   "default": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "environment",
+   "fieldtype": "Select",
+   "options": "Test\nCanlı",
+   "default": "Test",
+   "label": "Ortam",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Şirketin kullandığı İş Net sunucusu; adresi İş Net Ayarları'ndan gelir."
+  },
+  {
+   "fieldname": "vendor_number",
+   "fieldtype": "Data",
+   "label": "Bayi / Şube Numarası",
+   "description": "İş Net'teki bayi numarası (CompanyVendorNumber), şube kullanılıyorsa; boşsa şirketin kendisi."
+  },
+  {
+   "fieldname": "receiving_section",
+   "fieldtype": "Section Break",
+   "label": "Gelen Belgeler"
+  },
+  {
+   "fieldname": "fetched_until",
+   "fieldtype": "Datetime",
+   "label": "Gelenler Alındı (bu ana kadar)",
+   "read_only": 1,
+   "description": "Gelen e-Faturalar İş Net'e ulaştıkları zamana göre bu andan (bir gün geriden) itibaren istenir; zaten kayıtlı olanlar ETTN'lerinden tanınır."
+  }
+ ]
+}
