@@ -152,3 +152,22 @@ class TestReceiving(IntegrationTestCase):
 			result = receiving.fetch_since("Test Company", datetime(2026, 12, 1))
 		self.assertEqual((result.listed, result.added, result.failed), (3, 2, 0))
 		self.assertEqual([c.args[1]["ETTN"] for c in try_store.call_args_list], ["a", "c"])
+
+
+class TestSettings(IntegrationTestCase):
+	def test_no_address_is_written_in_the_app(self):
+		"""Service addresses are entered in İş Net Ayarları; no field carries one as its default."""
+		import frappe
+
+		for doctype in ("IsNet Settings", "IsNet Company Settings"):
+			for df in frappe.get_meta(doctype).fields:
+				with self.subTest(doctype=doctype, field=df.fieldname):
+					self.assertNotIn("://", df.default or "")
+
+	def test_missing_address_is_reported(self):
+		import frappe
+
+		from isnet_erpnext.isnet_erpnext.doctype.isnet_settings.isnet_settings import service_url
+
+		with patch("frappe.db.get_single_value", return_value=None), self.assertRaises(frappe.ValidationError):
+			service_url("Canlı", "invoice")
