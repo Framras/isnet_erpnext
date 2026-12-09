@@ -155,14 +155,14 @@ class TestReceiving(IntegrationTestCase):
 
 
 class TestSettings(IntegrationTestCase):
-	def test_no_address_is_written_in_the_app(self):
-		"""Service addresses are entered in İş Net Ayarları; no field carries one as its default."""
+	def test_address_defaults_are_full_https_addresses(self):
+		"""A default is only the field's first content: a full https address, without a trailing /."""
 		import frappe
 
-		for doctype in ("IsNet Settings", "IsNet Company Settings"):
-			for df in frappe.get_meta(doctype).fields:
-				with self.subTest(doctype=doctype, field=df.fieldname):
-					self.assertNotIn("://", df.default or "")
+		for df in frappe.get_meta("IsNet Settings").fields:
+			if df.options == "URL" and df.default:
+				with self.subTest(field=df.fieldname):
+					self.assertTrue(df.default.startswith("https://") and not df.default.endswith("/"))
 
 	def test_missing_address_is_reported(self):
 		import frappe

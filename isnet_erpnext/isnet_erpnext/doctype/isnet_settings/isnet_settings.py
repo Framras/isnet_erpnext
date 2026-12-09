@@ -27,7 +27,7 @@ class IsNetSettings(Document):
 
 def service_url(environment: str, service: str) -> str:
 	"""The address of ``service`` (invoice, addressbook) for the environment (Test, Canlı), as entered
-	in İş Net Ayarları: no address is written in the app."""
+	in İş Net Ayarları: the field's content only (its default is the published address)."""
 	if environment not in ENVIRONMENTS or service not in SERVICES:
 		frappe.throw(_("Bilinmeyen İş Net ortamı veya servisi: {0} / {1}").format(environment, service))
 	field = f"{ENVIRONMENTS[environment]}_{service}_url"
