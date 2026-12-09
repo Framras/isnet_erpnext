@@ -10,7 +10,7 @@ trebelge üretir, numaralar ve saklar; bu uygulama yalnız İş Net'in SOAP web 
 
 ## Kurulum
 1. `bench get-app` ve `bench --site <site> install-app isnet_erpnext`.
-2. **İş Net Ayarları:** servis adresleri. Test adresleri hazır gelir; canlı adresleri İş Net bildirir.
+2. **İş Net Ayarları:** İş Net'in bildirdiği test ve canlı servis adresleri (alanlar yayımlanan adreslerle dolu gelir; uygulama yalnız alandaki adresi kullanır).
 3. **İş Net Şirket Ayarları:** şirket, Etkin, Ortam (Test / Canlı), varsa bayi numarası.
    *Bağlantıyı Test Et* servisin yanıt verdiğini ve şirketin GİB posta kutularını gösterir.
 4. **TR GIB eBelge Company Settings → Entegratör:** İş Net.
