@@ -1,0 +1,45 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>\\u0130\\u015f Net</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"\\u0130\\u015f Net \\u015eirket Ayarlar\\u0131\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"\\u0130\\u015f Net Ayarlar\\u0131\", \"col\": 3}}, {\"id\": \"p0\", \"type\": \"paragraph\", \"data\": {\"text\": \"\\u0130\\u015f Net yaln\\u0131z ba\\u011flant\\u0131d\\u0131r: gelen ve giden e-Belgeler e-Belge men\\u00fcs\\u00fcndedir.\", \"col\": 12}}]",
+ "creation": "2026-12-12 18:30:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "send",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "IsNet",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2026-12-12 18:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "IsNet ERPNext",
+ "name": "IsNet",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 0.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "İş Net Şirket Ayarları",
+   "link_to": "IsNet Company Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "İş Net Ayarları",
+   "link_to": "IsNet Settings",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "IsNet",
+ "type": "Workspace"
+}
