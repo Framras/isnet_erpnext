@@ -22,5 +22,11 @@ frappe.ui.form.on("IsNet Company Settings", {
 					});
 				})
 		);
+		if (frm.doc.enabled) {
+			// trebelge's dialog; the documents are re-fetched from İş Net (trebelge.incoming_refetch).
+			frm.add_custom_button(__("Gelen e-Belgeleri Yeniden Al"), () =>
+				frappe.require("/assets/trebelge/js/refetch_dialog.js", () => trebelge_refetch_dialog(frm.doc.company, "isnet"))
+			);
+		}
 	},
 });
