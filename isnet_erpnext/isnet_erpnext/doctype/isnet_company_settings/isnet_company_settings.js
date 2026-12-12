@@ -27,6 +27,10 @@ frappe.ui.form.on("IsNet Company Settings", {
 			frm.add_custom_button(__("Gelen e-Belgeleri Yeniden Al"), () =>
 				frappe.require("/assets/trebelge/js/refetch_dialog.js", () => trebelge_refetch_dialog(frm.doc.company, "isnet"))
 			);
+			// trebelge's dialog; what the company sent is taken from İş Net and matched (trebelge.sent_fetch).
+			frm.add_custom_button(__("Gönderilmiş e-Belgeleri Al ve Eşleştir"), () =>
+				frappe.require("/assets/trebelge/js/sent_fetch_dialog.js", () => trebelge_sent_fetch_dialog(frm.doc.company, "isnet"))
+			);
 		}
 	},
 });

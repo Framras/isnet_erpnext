@@ -171,3 +171,58 @@ class TestSettings(IntegrationTestCase):
 
 		with patch("frappe.db.get_single_value", return_value=None), self.assertRaises(frappe.ValidationError):
 			service_url("Canlı", "invoice")
+
+
+class TestSentFetch(IntegrationTestCase):
+	"""N-I3: what the company sent, for trebelge's matching (isnet_erpnext.sent_fetch)."""
+
+	def fetch(self, pages):
+		from isnet_erpnext import sent_fetch
+
+		asked = []
+
+		def search(direction, page, **kwargs):
+			asked.append((direction, page, kwargs))
+			return pages[page]
+
+		client = Client(URLS, "1")
+		with (
+			patch.object(Client, "for_company", return_value=client),
+			patch.object(Client, "search_invoices", side_effect=search),
+			patch("frappe.log_error") as log,
+		):
+			from datetime import date
+
+			files = list(sent_fetch.fetch_sent("Test Company", date(2026, 12, 1), date(2026, 12, 10)))
+		return files, asked, log
+
+	def test_outgoing_pages_in_the_period_with_their_xml(self):
+		xml = base64.b64encode(b"<Invoice/>").decode()
+		pages = {
+			1: ([{"ETTN": "a", "InvoiceNumber": "ABC2026000000001", "InvoiceXml": xml}, {"ETTN": "b"}], {"TotalNumberOfPages": "2"}),
+			2: ([{"ETTN": "c", "InvoiceXml": xml}], {"TotalNumberOfPages": "2"}),
+		}
+		files, asked, log = self.fetch(pages)
+		self.assertEqual(files, [("ABC2026000000001.xml", b"<Invoice/>"), ("c.xml", b"<Invoice/>")])
+		self.assertEqual([(d, p) for d, p, _k in asked], [("Outgoing", 1), ("Outgoing", 2)])
+		self.assertEqual(
+			(asked[0][2]["MinInvoiceDate"], asked[0][2]["MaxInvoiceDate"]),
+			(datetime(2026, 12, 1), datetime(2026, 12, 10, 23, 59, 59)),
+		)
+		self.assertEqual(asked[0][2]["result_set"], {"IsXMLIncluded": True})
+		log.assert_called_once()  # "b" came without its XML
+
+	def test_the_integrator_offers_e_fatura_only(self):
+		from isnet_erpnext.integrator import IsNet
+
+		self.assertEqual(IsNet.sent_types, ("e-Fatura",))
+		with self.assertRaises(NotImplementedError):
+			IsNet.__new__(IsNet).fetch_sent("e-İrsaliye", None, None)
+
+	def test_the_filters_go_into_the_request_in_wcf_order(self):
+		body = envelope(
+			"SearchInvoice",
+			Client(URLS, "1").company(InvoiceDirection="Outgoing", MinInvoiceDate=datetime(2026, 12, 1), MaxInvoiceDate=datetime(2026, 12, 10)),
+		).decode()
+		self.assertLess(body.index("MaxInvoiceDate"), body.index("MinInvoiceDate"))
+		self.assertIn("Outgoing", body)

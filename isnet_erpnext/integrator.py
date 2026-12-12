@@ -49,6 +49,7 @@ class IsNet(Integrator):
 	needs_receiver_alias = True
 	emails_after_signing = True
 	incoming_types = (EFATURA,)
+	sent_types = (EFATURA,)  # e-Arşiv, e-İrsaliye later (isnet_erpnext.sent_fetch)
 
 	def client(self) -> Client:
 		return Client.for_company(self.company)
@@ -128,6 +129,14 @@ class IsNet(Integrator):
 		if answer not in ("KABUL", "RED"):
 			frappe.throw(_("Yanıt KABUL veya RED olmalı: {0}").format(answer))
 		self.client().reply(ettn, answer, description)
+
+	def fetch_sent(self, document_type: str, start_date, end_date):
+		"""trebelge's "Gönderilmiş e-Belgeleri Al ve Eşleştir" (isnet_erpnext.sent_fetch)."""
+		if document_type != EFATURA:
+			raise NotImplementedError
+		from isnet_erpnext.sent_fetch import fetch_sent
+
+		return fetch_sent(self.company, start_date, end_date)
 
 	def refetch_incoming(self, document_type: str, start_date) -> Refetched:
 		if document_type != EFATURA:
