@@ -1,0 +1,24 @@
+{
+ "app": "isnet_erpnext",
+ "creation": "2026-12-12 18:30:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "integrations-cable-soft",
+   "link_to": "IsNet",
+   "link_type": "Sidebar",
+   "title": "İş Net"
+  }
+ ],
+ "modified": "2026-12-12 18:30:00.000000",
+ "modified_by": "Administrator",
+ "mount_on": "trebelge",
+ "name": "isnet_erpnext",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}
