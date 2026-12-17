@@ -160,7 +160,17 @@ def invoice_status(found: dict[str, Any]) -> Status:
 	"""trebelge's record status for a sent e-Fatura as İş Net lists it."""
 	state, detail = found.get("Status"), found.get("DetailStatus")
 	description = " ".join(
-		filter(None, (state, detail, found.get("SystemResponseDescription"), found.get("ReceiverResponseDescription")))
+		filter(
+			None,
+			(
+				state,
+				detail,
+				found.get("SystemResponseDescription"),
+				found.get("ReceiverResponseDescription"),
+				# The buyer's own reason of a RED (İş Net e-Fatura arayüzü: RejectReason).
+				found.get("RejectReason") if found.get("RejectReason") != found.get("ReceiverResponseDescription") else None,
+			),
+		)
 	)
 	if state in ACCEPTED:
 		status = "Kabul Edildi"
