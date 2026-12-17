@@ -101,6 +101,13 @@ class TestStatus(IntegrationTestCase):
 			with self.subTest(found=found):
 				self.assertEqual(invoice_status(found).status, expected)
 
+	def test_a_rejection_keeps_the_buyers_reason(self):
+		found = invoice_status({"Status": "Alici_Reddetti", "RejectReason": "Fiyat hatalı"})
+		self.assertEqual(found.status, "Reddedildi")
+		self.assertIn("Fiyat hatalı", found.description)
+		once = invoice_status({"Status": "Alici_Reddetti", "RejectReason": "Fiyat", "ReceiverResponseDescription": "Fiyat"})
+		self.assertEqual(once.description.count("Fiyat"), 1)
+
 	def test_earchive(self):
 		self.assertEqual(archive_status({"IsCanceled": "true", "Status": "Fatura_Olusturuldu"}).status, "İptal Edildi")
 		done = archive_status({"Status": "Fatura_Olusturuldu", "ReportSendingStatus": "Gib_Raporu_Kabul_Etti"})
